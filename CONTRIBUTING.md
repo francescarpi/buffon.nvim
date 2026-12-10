@@ -92,11 +92,15 @@ I have tried to organize the code in the best way I knew how, although it can su
 
 The `tests` folder includes the entire battery of tests for the plugin.
 
-## 🛠️ We Use Tabs
+## 🛠️ Code Formatting
 
-Yes, we are using tabs instead of spaces. This allows everyone to use their desired tab configuration.
+The code is formatted with [StyLua](https://github.com/JohnnyMorganz/StyLua) using the configuration in `.stylua.toml`: 2-space indentation, 120 columns and double quotes. Format your changes before opening a pull request:
 
-This configuration is defined in the `.editorconfig` file.
+```bash
+make fmt
+```
+
+The indentation is also defined in the `.editorconfig` file, so most editors will pick it up automatically.
 
 -----
 

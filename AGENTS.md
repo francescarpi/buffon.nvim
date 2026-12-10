@@ -17,7 +17,7 @@ Buffon is a Neovim plugin, written in Lua, that shows a window with the list of 
 | --- | --- | --- |
 | Tests | `make test` | Needs `packages/plenary.nvim` and `packages/nvim-web-devicons` (see below). Uses plenary's busted runner. |
 | Lint | `make lint` | Runs `luacheck lua/ --globals vim`. Must report 0 warnings / 0 errors. Install with `brew install luacheck` or `luarocks install luacheck`. |
-| Format | `make fmt` | Runs `stylua`. See the indentation caveat below before using it. |
+| Format | `make fmt` | Runs `stylua` on `lua/` and `tests/` with `.stylua.toml`. Install with `brew install stylua`. |
 
 Test dependencies (the `packages/` folder is git-ignored):
 
@@ -27,13 +27,12 @@ git clone https://github.com/nvim-lua/plenary.nvim.git packages/plenary.nvim
 git clone https://github.com/nvim-tree/nvim-web-devicons.git packages/nvim-web-devicons
 ```
 
-Run `make lint` and `make test` before every commit.
+Run `make fmt`, `make lint` and `make test` before every commit.
 
 ## Code style
 
-- Lua files are indented with **tabs** (`.editorconfig`). Keep tabs.
-- `.stylua.toml` still says `indent_type = "Spaces"`, so `make fmt` would convert the code to spaces. Don't run it on the whole tree unless that config has been fixed; match the surrounding style by hand instead.
-- Max line width 120, double quotes preferred.
+- Formatting is owned by StyLua (`.stylua.toml`): 2-space indentation, max line width 120, double quotes preferred. `.editorconfig` matches it.
+- Run `make fmt` before committing; don't hand-format against it.
 - `vim` is a known global for luacheck; `Buffon` is declared in `.luacheckrc`. Don't add new globals.
 
 ## Neovim compatibility
