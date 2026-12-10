@@ -82,6 +82,7 @@ end
 ---@class BuffonAction
 ---@field shortcut? string
 ---@field vimevent? string
+---@field pattern? string|string[]
 ---@field help? string
 ---@field method? function
 ---@field method_post_refresh? function
@@ -209,6 +210,15 @@ function MainController:get_shortcuts()
 	return valid_shortcuts
 end
 
+--- Neovim 0.13 removed BufModifiedSet in favour of OptionSet with pattern "modified".
+---@return BuffonAction
+local function modified_event()
+	if vim.fn.exists("##BufModifiedSet") == 1 then
+		return { vimevent = "BufModifiedSet" }
+	end
+	return { vimevent = "OptionSet", pattern = "modified" }
+end
+
 ---@return table<BuffonAction>
 function MainController:get_events()
 	return {
@@ -248,9 +258,7 @@ function MainController:get_events()
 			method = self.event_before_buf_leave,
 			require_match = true,
 		},
-		{
-			vimevent = "BufModifiedSet",
-		},
+		modified_event(),
 		{
 			vimevent = "BufFilePre",
 			method = self.event_buffer_will_rename,
@@ -301,6 +309,7 @@ function MainController:register_events()
 	for _, action in ipairs(self:get_events()) do
 		vim.api.nvim_create_autocmd(action.vimevent, {
 			group = self.group,
+			pattern = action.pattern,
 			callback = function(buf)
 				self:dispatch(action, buf)
 			end,
