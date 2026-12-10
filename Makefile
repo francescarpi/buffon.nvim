@@ -6,7 +6,7 @@ test:
 
 fmt:
 	@echo "===> Formatting"
-	stylua lua/ --config-path=.stylua.toml
+	stylua lua/ tests/ --config-path=.stylua.toml
 
 lint:
 	@echo "===> Linting"
