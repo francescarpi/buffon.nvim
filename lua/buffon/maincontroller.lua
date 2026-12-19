@@ -272,6 +272,10 @@ function MainController:get_events()
       method = self.event_win_closed,
     },
     {
+      vimevent = "ColorScheme",
+      method = self.event_colorscheme_changed,
+    },
+    {
       vimevent = "DirChanged",
       method = self.event_dir_changed,
     },
@@ -402,6 +406,10 @@ function MainController:event_buf_enter()
     vim.fn.winrestview(vim.b.view)
     vim.b.view = nil
   end
+end
+
+function MainController:event_colorscheme_changed()
+  self.config:load_theme()
 end
 
 function MainController:event_dir_changed()
