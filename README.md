@@ -1,135 +1,163 @@
-# Buffon
-
-![GitHub Workflow Status](http://img.shields.io/github/actions/workflow/status/francescarpi/buffon.nvim/default.yml?branch=main&style=for-the-badge)
-![Lua](https://img.shields.io/badge/Made%20with%20Lua-blueviolet.svg?style=for-the-badge&logo=lua)
-
 <div align="center">
-    <img alt="buffon.nvim logo" height="200" src="./imgs/logo.png" />
+  <img alt="buffon.nvim logo" height="180" src="./imgs/logo.png" />
+
+  <h1>Buffon</h1>
+
+  <p><strong>An always-visible, keyboard-driven buffer list for Neovim.</strong></p>
+
+  <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/francescarpi/buffon.nvim/default.yml?branch=main&style=for-the-badge" />
+  <img alt="Neovim" src="https://img.shields.io/badge/Neovim-0.10.4%2B-57A143?style=for-the-badge&logo=neovim" />
+  <img alt="Lua" src="https://img.shields.io/badge/Made%20with%20Lua-blueviolet.svg?style=for-the-badge&logo=lua" />
 </div>
 
+<br />
 
+Buffon keeps a small floating window with all your open buffers, sorted the way *you* want and split into pages.
+Every buffer gets a one-key shortcut, so jumping between files is just `;q`, `;w`, `;e`…
 
-*Buffon* is yet another plugin for navigating between buffers in [Neovim](https://neovim.io/). The name *Buffon* comes from the combination of *Buffer* and *Navigation*, creating the amusing word *buffon*, referencing the medieval jester who entertained the king.
+![Buffon demo](./imgs/demo.gif)
 
-This plugin is inspired by [harpoon](https://github.com/ThePrimeagen/harpoon) and [tide](https://github.com/jackMort/tide.nvim). Both are fantastic, but they didn't quite fit my workflow.
+## ✨ Features
 
-Things I like and dislike about these plugins:
-
-**Harpoon**
-
-| `Likes`               | `Dislikes` |
-|----                  |----       |
-| * Data persistence    | * Having to select which buffers to work with |
-| * Buffers can be sorted | * Constantly having to open and close the window to see which buffers are selected, change the order, delete them, etc. |
-| * Good API | |
-| * Tests | |
-
-**Tide**
-
-| `Likes`               | `Dislikes` |
-|----                  |----       |
-| * Pleasant and beautiful interface | * Having to select which buffers to work with |
-| * Shortcuts to access a buffer directly | * Buffers cannot be sorted |
-| * Always having the buffer list visible | * No persistence |
-
-Based on this, I created *Buffon* with the best of both plugins, perfectly adapting to my way of working.
-
-## 🎯 What Buffon offers
-
-* Simple and minimalist interface
-* Always visible interface
-* Data persistence, storing the cursor position
-* Works with **all** open buffers
-* Buffers can be:
-  * Sorted: Move one position up/down, send to the beginning or end of the list
-  * Closed: You can close one buffer, all, those above, those below, or the "others"
-  * Navigate between previous and next buffer
-  * Access a specific buffer
-  * Toggle between the last used buffer
-  * Reopen closed buffer
-  * Shows modified buffer indicator
-  * Organize buffers into pages
-* Help window to see the shortcuts
-
-> [!NOTE]
-> If you like all these features and the plugin also adapts to your needs, I would greatly appreciate it if you **click on the star**.
+- **Always visible**: the buffer list stays on screen in a corner, no need to open and close it.
+- **Zero curation**: every open buffer shows up automatically.
+- **Direct access**: `<leader>` + a letter jumps to any buffer.
+- **Your order**: move buffers up/down, to the top or bottom.
+- **Pages**: group buffers into up to 4 pages and move buffers between them.
+- **Smart closing**: close one buffer, all of them, the ones above/below, or the others. Reopen the last closed one.
+- **Persistence**: buffer order and cursor position are restored per working directory.
+- **Modified indicator**, unloaded-buffer dimming, transparent background and colorscheme integration.
+- **Built-in help window** with every shortcut.
+- **Extensible** through a small Lua API.
 
 ## 📦 Installation
 
-> [!NOTE]
-> require neovim 0.10.0+
+Requires **Neovim 0.10.4+**, [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) and [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons).
 
-### Using [lazy](https://github.com/folke/lazy.nvim):
-
-```lua
-return {
-  {
-    "francescarpi/buffon.nvim",
-    branch = "main",
-    ---@type BuffonConfig
-    opts = {
-      --- Add your config here
-    },
-    dependencies = {
-      "nvim-tree/nvim-web-devicons",
-      "nvim-lua/plenary.nvim",
-    },
-  },
-}
-```
-
-## ⚙️ Default Configuration
-
-Below you can see the default configuration, which you can adjust to your liking in the setup. For example:
-
-```lua
-return {
-  {
-    "francescarpi/buffon.nvim",
-    branch = "main",
-    ---@type BuffonConfig
-    opts = {
-      cyclic_navigation = true,
-    },
-    dependencies = {
-      "nvim-tree/nvim-web-devicons",
-      "nvim-lua/plenary.nvim",
-    },
-  },
-}
-```
-
-Default configuration:
-
-Take a look at the default shortcuts for navigating between buffers, changing their order, or closing them:
-
+<details open>
+<summary><a href="https://github.com/folke/lazy.nvim">lazy.nvim</a></summary>
 
 ```lua
 {
+  "francescarpi/buffon.nvim",
+  branch = "main",
+  ---@type BuffonConfig
+  opts = {},
+  dependencies = {
+    "nvim-tree/nvim-web-devicons",
+    "nvim-lua/plenary.nvim",
+  },
+}
+```
+
+</details>
+
+<details>
+<summary><code>vim.pack</code> (Neovim 0.12+)</summary>
+
+```lua
+vim.pack.add({
+  "https://github.com/nvim-lua/plenary.nvim",
+  "https://github.com/nvim-tree/nvim-web-devicons",
+  { src = "https://github.com/francescarpi/buffon.nvim", version = "main" },
+})
+
+require("buffon").setup({})
+```
+
+</details>
+
+## 🚀 Quick start
+
+1. Open a few files. They appear in the Buffon window, top right.
+2. Each buffer has a shortcut on its left. Press `;` followed by that letter (`;q`, `;w`, `;e`…) to jump to it.
+3. Use `Shift+J` / `Shift+K` to go to the next / previous buffer, and `;;` to toggle with the last one used.
+4. Reorder with `Shift+H` / `Shift+L`, close with `;d`, and bring it back with `;t`.
+5. Lost? Press `;h` to show the help window.
+
+![Buffon with the help window](./imgs/withhelp.png)
+
+## ⌨️ Default keybindings
+
+`;` is Buffon's leader key (`leader_key`), shown below as `<buffonleader>`.
+Buffer shortcuts are built from `mapping_chars` (`qweryuiop` by default): the first buffer is `;q`, the second `;w`, and so on.
+
+| Action | Key | Config name |
+| --- | --- | --- |
+| Next buffer | `<S-j>` | `goto_next_buffer` |
+| Previous buffer | `<S-k>` | `goto_previous_buffer` |
+| Last used buffer | `;;` | `switch_previous_used_buffer` |
+| Move buffer up | `<S-l>` | `move_buffer_up` |
+| Move buffer down | `<S-h>` | `move_buffer_down` |
+| Move buffer to top | `<S-t>` | `move_buffer_top` |
+| Move buffer to bottom | `<S-b>` | `move_buffer_bottom` |
+| Close buffer | `;d` | `close_buffer` |
+| Close buffers above | `;v` | `close_buffers_above` |
+| Close buffers below | `;b` | `close_buffers_below` |
+| Close all buffers | `;cc` | `close_all_buffers` |
+| Close other buffers | `;cd` | `close_others` |
+| Reopen last closed buffer | `;t` | `reopen_recent_closed_buffer` |
+| Previous / next page | `;z` / `;x` | `previous_page` / `next_page` |
+| Move buffer to previous / next page | `;a` / `;s` | `move_to_previous_page` / `move_to_next_page` |
+| Toggle Buffon window | `;n` | `toggle_buffon_window` |
+| Toggle window position (top/bottom right) | `;nn` | `toggle_buffon_window_position` |
+| Show help | `;h` | `show_help` |
+
+Page shortcuts are only registered when `num_pages` is greater than 1.
+
+> [!TIP]
+> `<S-k>` may clash with LSP hover if you map it there. Remap one of them, e.g. `vim.keymap.set("n", "<C-l>", vim.lsp.buf.hover)`.
+
+### Disabling keybindings
+
+If you don't need some actions, set their keybinding to `"false"` or `""`:
+
+```lua
+opts = {
+  keybindings = {
+    close_buffer = "false",
+    close_others = "",
+  },
+}
+```
+
+Every action can be disabled except the window toggles, the help window and the page shortcuts.
+
+## ⚙️ Configuration
+
+Pass only the options you want to change in `opts` (or `setup()`); everything else keeps its default.
+
+<details>
+<summary>Default configuration</summary>
+
+```lua
+{
+  -- Wrap around when navigating past the first/last buffer
   cyclic_navigation = true,
-  --- possible values:
-  ---   "start": buffers are added at the begginning of the buffers list
-  ---   "end": buffers are added at the end of the list
-  ---   "after": are added after the active buffer
+  -- Where new buffers are added: "start", "end" or "after" (after the active buffer)
   new_buffer_position = "end",
+  -- Number of pages (1 to 4)
   num_pages = 2,
   open = {
+    -- Show the window on startup
     by_default = true,
     offset = {
       x = 0,
       y = 0,
     },
+    -- Filetypes where the window is not shown
     ignore_ft = {
       "gitcommit",
       "gitrebase",
     },
-    default_position = "top_right"
+    -- "top_right" or "bottom_right"
+    default_position = "top_right",
   },
-  --- Buffers that should be ignored by buffon
-  --- It accepts a list of regex patterns
+  -- Buffers ignored by Buffon (list of regex patterns)
   ignore_buff_names = {
     "diffpanel_",
   },
+  -- Group loaded buffers before unloaded ones
   sort_buffers_by_loaded_status = false,
   theme = {
     unloaded_buffer = "#404040",
@@ -148,8 +176,6 @@ Take a look at the default shortcuts for navigating between buffers, changing th
     move_buffer_top = "<s-t>",
     move_buffer_bottom = "<s-b>",
     toggle_buffon_window = "<buffonleader>n",
-    --- Toggle window position allows moving the main window position
-    --- between top-right and bottom-right positions
     toggle_buffon_window_position = "<buffonleader>nn",
     switch_previous_used_buffer = "<buffonleader><buffonleader>",
     close_buffer = "<buffonleader>d",
@@ -166,138 +192,58 @@ Take a look at the default shortcuts for navigating between buffers, changing th
   },
 }
 ```
-> [!TIP]
-> If you use `nvim-lspconfig`, the `s-k` shortcut (goto previous) may collide with the `lsp` one to view the documentation. In my case, I have this shortcut remapped to:
->
-> ```lua
-> vim.keymap.set("n", "c-l", vim.lsp.buf.hover)
-> ````
 
-### Disable keybindings
+</details>
 
-The keybindings shown in the following list can be deactivated. The reason for this is that some people may not be interested in using the functionality to close buffers, move them, etc.
+## 🎨 Theming
 
-```lua
-{
-  goto_next_buffer,
-  goto_previous_buffer,
-  move_buffer_up,
-  move_buffer_down,
-  move_buffer_top,
-  move_buffer_bottom,
-  switch_previous_used_buffer,
-  close_buffer,
-  close_buffers_above,
-  close_buffers_below,
-  close_all_buffers,
-  close_others,
-  reopen_recent_closed_buffer,
-}
-```
+<img alt="buffon.nvim highlight groups" height="100" src="./imgs/hlgroups.png" />
 
-To do this, you only have to assign the string "false" or leave it blank in the configuration. For example:
+Buffon uses four highlight groups:
 
+| Element | Highlight group | `theme` option |
+| --- | --- | --- |
+| Unloaded buffers | `BuffonUnloadedBuffer` | `unloaded_buffer` |
+| Shortcut letters | `BuffonShortcut` | `shortcut` |
+| Active buffer | `BuffonLineActive` | `active` |
+| Modified indicator | `BuffonUnsavedIndicator` | `unsaved_indicator` |
 
-```lua
-{
-  opts = {
-    keybindings = {
-      close_buffer = "false"
-      close_others = ""
-    },
-  },
-}
-```
-
-### Theming
-
-The interface colors can be customized to your liking. There are four elements that can be personalized:
-
-1. Unloaded buffers (BuffonUnloadedBuffer)
-2. Shortcut (BuffonShortcut)
-3. Active buffers (BuffonActive)
-4. Modified buffer indicator (BuffonUnsavedIndicator)
-
-<div align="left">
-    <img alt="buffon.nvim highlight groups" height="100" src="./imgs/hlgroups.png" />
-</div>
-
-
-> [!NOTE]
-> The names of the Neovim highlight groups are indicated in parentheses.
-
-There are two ways to customize the colors:
-
-1) Use Neovim's API to change the colors. For example:
+You can set the colors in the `theme` option, or with Neovim's API:
 
 ```lua
 vim.api.nvim_set_hl(0, "BuffonUnloadedBuffer", { fg = "#404040" })
 ```
 
-2) Use Buffon's own configuration. In the `theme` node, you can specify the different colors for each group.
-
 > [!NOTE]
-> If a highlight group exists in Neovim, it will take precendence over the one specified in Buffon's configuration. Therefore, if you want to change the color of a highlight group, you must first remove it with `vim.api.nvim_set_hl(0, "BuffonUnloadedBuffer", { fg = nil })` and then specify the new color. This is because if a colorscheme is installed that has a defined highlight group, it will take precedence over the one specified in Buffon's configuration.
+> Highlight groups already defined (by you or your colorscheme) take precedence over the `theme` option. Buffon only fills in the groups that have no foreground color.
+
+[catppuccin](https://github.com/catppuccin/nvim) ships with Buffon integration out of the box.
 
 ### Transparent background
 
-If you want the Buffon window (and the help window) to render with a transparent background, set `theme.transparent = true`:
-
-```lua
-{
-  opts = {
-    theme = {
-      transparent = true,
-    },
-  },
-}
-```
-
-When enabled, Buffon creates a `BuffonWindow` highlight group with `bg = "NONE"` and applies it to the floating window's `Normal`, `FloatBorder`, `FloatTitle`, `FloatFooter`, and `EndOfBuffer` groups via `winhighlight`. The foreground colors are kept from your colorscheme, so the text and border remain visible — only the background becomes transparent.
-
-## 📸 Screenshots
-
-Buffon window, showing the buffer list:
-
-![Basic](./imgs/basic.png)
-
-Showing the help window:
-
-![With help](./imgs/withhelp.png)
-
-> [!NOTE]
-> If you are a fan of the [catpuccin](https://github.com/catppuccin/nvim) theme, it is already integrated with buffon ;)
+Set `theme.transparent = true` to render the Buffon and help windows without a background.
+Buffon then defines a `BuffonWindow` group with `bg = "NONE"` and applies it to the window's `Normal`, `FloatBorder`, `FloatTitle`, `FloatFooter` and `EndOfBuffer` groups. Foreground colors come from your colorscheme.
 
 ## 🔌 Extensions
 
-> [!NOTE]
-> You can view all available extensions [here](/extensions.md)
+Community extensions are listed in [extensions.md](./extensions.md).
 
-You can build extensions for Buffon by using the `require("buffon").add()` function. The function expects a callback function which has the [maincontroller](/lua/buffon/maincontroller.lua) as its first parameter. This way you can manipulate Buffon in whichever way you want:
+You can write your own with `require("buffon").add()`. It receives a callback that gets the [main controller](./lua/buffon/maincontroller.lua) once Buffon is set up:
 
 ```lua
-require("buffon").add(function (maincontroller)
+require("buffon").add(function(maincontroller)
   vim.notify(vim.inspect(maincontroller.config))
 end)
 ```
 
-This also allows you to make plugins which other people can use too, by simply adding them to their config:
-
-```lua
-return {
-  "plugin-author/plugin-repo",
-  opts = {},
-  ...
-}
-```
-
-The plugin might have following structure:
+<details>
+<summary>Packaging an extension as a plugin</summary>
 
 ```lua
 local M = {}
 local config = {}
 
----@type BuffonPluginFunc add this for better completion
+---@type BuffonPluginFunc
 local function initialize_plugin(maincontroller)
   if config.remap["x"] then
     maincontroller.config.mapping_chars["x"] = "z"
@@ -314,9 +260,32 @@ end
 return M
 ```
 
-The function will be executed as soon as Buffon is fully set up.
+Users install it like any other plugin:
 
-> If you've built an extension, feel free to add it to the [extensions](/extensions.md) file!
+```lua
+{
+  "plugin-author/plugin-repo",
+  opts = {},
+}
+```
 
-**I hope you like it and enjoy it!**
+Built one? Add it to [extensions.md](./extensions.md)!
 
+</details>
+
+## 💡 Why Buffon?
+
+Buffon is inspired by [harpoon](https://github.com/ThePrimeagen/harpoon) and [tide](https://github.com/jackMort/tide.nvim). Both are great, but neither fit my workflow:
+
+- **Harpoon** has persistence, sortable lists and a good API, but you have to pick which buffers to track, and open a window every time you want to see or change them.
+- **Tide** has a nice always-visible list with direct shortcuts, but you also pick buffers by hand, they can't be sorted, and nothing is persisted.
+
+Buffon takes the best of both: every buffer, always visible, sortable and persisted.
+
+And the name? *Buffer* + *navigation* = *buffon*, the medieval jester who entertained the king. 🃏
+
+## 🤝 Contributing
+
+Contributions are welcome! Read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request (against `develop`).
+
+If Buffon fits your workflow, a ⭐ is greatly appreciated.
